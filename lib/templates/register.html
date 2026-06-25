@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h4>注册新用户</h4>
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input name="username" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input type="password" name="password" class="form-control" required>
+            <div class="form-text">密码至少 8 位，包含字母与数字。</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">真实姓名（将用于学生记录）</label>
+            <input name="fullname" class="form-control" required>
+          </div>
+          <button class="btn btn-primary">注册并登录</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

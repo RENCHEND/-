@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4">
+        <h4>{{ '新增图书' if action=='create' else '编辑图书' }}</h4>
+        <form method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">标题</label>
+            <input name="title" class="form-control" value="{{ book.title if book else '' }}" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">作者</label>
+            <input name="author" class="form-control" value="{{ book.author if book else '' }}">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">数量</label>
+            <input name="total" class="form-control" value="{{ book.total if book else 1 }}" type="number" min="1">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">分类</label>
+            <select name="category" class="form-select">
+              <option value="">— 无 —</option>
+              {% for c in categories %}
+                <option value="{{ c.id }}" {% if book and book.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">封面（可选）</label>
+            <input type="file" name="cover" class="form-control">
+            {% if book and book.cover_image %}
+              <div class="mt-2">
+                当前封面：
+                <img src="{{ url_for('static', filename='uploads/' ~ book.cover_image) }}" style="height:80px; object-fit:cover;">
+              </div>
+            {% endif %}
+            <div class="form-text">支持 png/jpg/jpeg/gif，上限 2MB。</div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary">{{ '创建' if action=='create' else '保存' }}</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('admin_books') }}">取消</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

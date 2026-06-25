@@ -1,0 +1,396 @@
+/* ==========================================
+   学生图书管理系统 - 小清新风格
+   主色: #6C8B9F (雾蓝)
+   辅色: #A8C4D0, #E8F0F3
+   强调: #F7B731 (暖黄), #E88F8F (粉红)
+   ========================================== */
+:root {
+  --primary: #6C8B9F;
+  --primary-light: #A8C4D0;
+  --primary-dark: #4A6A7E;
+  --secondary: #F7B731;
+  --accent: #E88F8F;
+  --bg: #F6FAFC;
+  --card-bg: rgba(255,255,255,0.85);
+  --shadow: 0 8px 24px rgba(108, 139, 159, 0.10);
+  --shadow-hover: 0 16px 48px rgba(108, 139, 159, 0.15);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: #2D3E4A;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+  background-image: radial-gradient(circle at 10% 20%, rgba(168, 196, 208, 0.2) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(247, 183, 49, 0.1) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+/* ===== 导航栏 ===== */
+.navbar {
+  background: rgba(255, 255, 255, 0.7) !important;
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 4px 20px rgba(108, 139, 159, 0.06);
+  padding: 0.6rem 1rem;
+}
+.navbar .nav-link {
+  color: #2D3E4A !important;
+  font-weight: 500;
+  margin-right: 0.3rem;
+  transition: all 0.2s ease;
+  border-radius: 40px;
+  padding: 0.4rem 1rem;
+}
+.navbar .nav-link:hover {
+  background: rgba(108, 139, 159, 0.08);
+  color: var(--primary) !important;
+  transform: translateY(-1px);
+}
+.navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary-dark) !important;
+  letter-spacing: -0.5px;
+}
+.navbar .navbar-brand i {
+  color: var(--primary);
+  font-size: 1.4rem;
+  margin-right: 0.4rem;
+}
+.navbar .dropdown-menu {
+  border-radius: var(--radius-sm);
+  border: 0;
+  box-shadow: var(--shadow);
+  background: rgba(255,255,255,0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.navbar .dropdown-item {
+  border-radius: var(--radius-sm);
+  transition: all 0.15s ease;
+}
+.navbar .dropdown-item:hover {
+  background: rgba(108, 139, 159, 0.06);
+  color: var(--primary);
+}
+.navbar .dropdown-item i {
+  width: 1.4rem;
+  color: var(--primary-light);
+}
+
+/* ===== 容器 ===== */
+.container, main.container { max-width: 1140px; }
+
+/* ===== 卡片 ===== */
+.card {
+  background: var(--card-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  overflow: hidden;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid rgba(108, 139, 159, 0.1);
+  padding: 0 0 0.75rem 0;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+.card-header i {
+  color: var(--primary);
+  margin-right: 0.5rem;
+}
+
+/* ===== 按钮 ===== */
+.btn {
+  border-radius: 40px;
+  padding: 0.45rem 1.4rem;
+  font-weight: 500;
+  border: none;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 139, 159, 0.25);
+}
+.btn-outline-primary {
+  border: 1.5px solid var(--primary);
+  color: var(--primary);
+  background: transparent;
+}
+.btn-outline-primary:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.btn-success {
+  background: linear-gradient(135deg, #7BC8A4, #5BAF8A);
+}
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(91, 175, 138, 0.25);
+}
+.btn-danger {
+  background: linear-gradient(135deg, #E88F8F, #D46A6A);
+}
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(232, 143, 143, 0.25);
+}
+.btn-warning {
+  background: linear-gradient(135deg, #F7B731, #F5A623);
+  color: #2D3E4A;
+}
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(247, 183, 49, 0.25);
+}
+.btn-outline-secondary {
+  border: 1.5px solid #DDE6EC;
+  color: #6C8B9F;
+}
+.btn-outline-secondary:hover {
+  background: #E8F0F3;
+  border-color: #A8C4D0;
+  transform: translateY(-2px);
+}
+.btn-sm {
+  padding: 0.2rem 0.9rem;
+  font-size: 0.8rem;
+}
+.btn-lg {
+  padding: 0.6rem 2rem;
+  font-size: 1rem;
+}
+
+/* ===== 表格 ===== */
+.table {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.table thead th {
+  background: rgba(108, 139, 159, 0.04);
+  border-bottom: 2px solid rgba(108, 139, 159, 0.08);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 0.9rem 0.75rem;
+  color: var(--primary-dark);
+}
+.table tbody tr {
+  transition: all 0.15s ease;
+}
+.table tbody tr:hover {
+  background: rgba(108, 139, 159, 0.02);
+  transform: scale(1.005);
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background: rgba(108, 139, 159, 0.02);
+}
+.table-striped tbody tr:hover {
+  background: rgba(108, 139, 159, 0.04);
+  transform: translateY(-2px);
+}
+
+/* ===== 表单 ===== */
+.form-control, .form-select {
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  border: 1.5px solid #E6EEF3;
+  background: #fff;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+.form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 3px rgba(108, 139, 159, 0.12);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+.form-label {
+  font-weight: 500;
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+}
+.form-text {
+  color: #8FA9B8;
+  font-size: 0.75rem;
+}
+
+/* ===== 图书卡片 ===== */
+.book-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+  border: 1px solid rgba(108, 139, 159, 0.05);
+}
+.book-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-hover);
+}
+.book-cover {
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+.placeholder {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #F1F6F9, #F9FCFD);
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #A8C4D0;
+}
+
+/* ===== 分类筛选 ===== */
+.category-filter .btn-group .btn {
+  border-radius: 40px;
+  margin-right: 6px;
+  padding: 0.25rem 1.2rem;
+  border: 1.5px solid #DDE6EC;
+  color: #4A6A7E;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+.category-filter .btn-group .btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+.category-filter .btn-group .btn:hover:not(.active) {
+  background: rgba(108, 139, 159, 0.06);
+  border-color: var(--primary-light);
+}
+
+/* ===== 封面预览 ===== */
+.cover-thumb {
+  border-radius: var(--radius-sm);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.cover-thumb:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(108, 139, 159, 0.15);
+}
+
+/* ===== 折叠动画 ===== */
+.collapse {
+  transition: max-height 0.3s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.2s ease;
+  overflow: hidden;
+}
+.collapse.show { max-height: 2000px; opacity: 1; }
+.collapse:not(.show) { max-height: 0; opacity: 0; }
+
+/* ===== 模态框 ===== */
+.modal-content {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(255,255,255,0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 0;
+  box-shadow: 0 32px 64px rgba(108, 139, 159, 0.15);
+}
+.modal-header {
+  border-bottom: 1px solid rgba(108, 139, 159, 0.08);
+  padding: 1.2rem 1.5rem;
+  background: rgba(108, 139, 159, 0.02);
+}
+.modal-header .modal-title {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+.modal-body {
+  padding: 1.5rem;
+}
+.modal-footer {
+  border-top: 1px solid rgba(108, 139, 159, 0.08);
+  padding: 1rem 1.5rem;
+}
+.modal-backdrop.show {
+  opacity: 0.2;
+}
+
+/* ===== 统计数字 ===== */
+.stat {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-top: 0.2rem;
+  line-height: 1.2;
+}
+
+/* ===== 徽章 ===== */
+.badge {
+  border-radius: 40px;
+  padding: 0.25rem 0.9rem;
+  font-weight: 500;
+  font-size: 0.75rem;
+}
+.badge.bg-danger { background: var(--accent) !important; }
+.badge.bg-info { background: var(--primary-light) !important; color: #2D3E4A; }
+.badge.bg-secondary { background: #DDE6EC !important; color: #4A6A7E; }
+
+/* ===== 页脚 ===== */
+.footer {
+  background: rgba(255,255,255,0.5) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid rgba(255,255,255,0.3);
+  color: #6C8B9F;
+  font-size: 0.8rem;
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .book-cover { height: 180px; }
+  .container, main.container { padding-left: 12px; padding-right: 12px; }
+  .card { padding: 1rem; }
+}
+
+/* ===== 工具类 ===== */
+.text-muted { color: #8FA9B8 !important; }
+.bg-light { background: rgba(255,255,255,0.4) !important; }
+.shadow-sm { box-shadow: 0 2px 8px rgba(108, 139, 159, 0.04) !important; }
+.rounded-pill { border-radius: 40px !important; }
+
+/* ===== 额外动画 ===== */
+.btn, .card, .table tbody tr, .nav-link {
+  transition: all 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

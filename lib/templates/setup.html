@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card p-4">
+        <h4>首次初始化 - 创建管理员</h4>
+        <form method="post">
+          <div class="mb-3"><label>管理员用户名</label><input name="username" class="form-control"></div>
+          <div class="mb-3"><label>密码</label><input type="password" name="password" class="form-control"></div>
+          <button class="btn btn-primary">创建并登录</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>{{ student.name }} 的借阅记录</h3>
+  <a href="{{ url_for('students') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回学生列表</a>
+</div>
+
+<table class="table table-hover align-middle">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>图书</th>
+      <th>借出时间</th>
+      <th>到期时间</th>
+      <th>归还时间</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in borrows %}
+    <tr>
+      <td>{{ b['id'] }}</td>
+      <td>{{ b['book'] }}</td>
+      <td>{{ b['borrow_date'] }}</td>
+      <td>{{ b['due_date'] }}</td>
+      <td>{{ b['return_date'] if b['return_date'] else '<span class="text-warning">未归还</span>'|safe }}</td>
+      <td>
+        {% if not b['return_date'] %}
+          <form method="post" action="{{ url_for('admin_force_return', borrow_id=b['id']) }}" class="d-inline" onsubmit="return confirm('确认强制归还该借阅？');">
+            <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-hand"></i> 强制归还</button>
+          </form>
+        {% else %}
+          <span class="text-muted">已归还</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-muted">该学生暂无借阅记录</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

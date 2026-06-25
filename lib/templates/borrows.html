@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">{% if all %}全部借阅记录{% else %}未归还借阅{% endif %}</h2>
+  <div>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回上一级</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-home"></i> 返回首页</a>
+    {% if user and user.role == 'admin' and not all %}
+      <a class="btn btn-outline-primary btn-sm" href="{{ url_for('borrows_all') }}"><i class="fa-solid fa-list"></i> 查看全部记录</a>
+    {% endif %}
+  </div>
+</div>
+
+<table class="table table-hover align-middle">
+  <thead><tr><th>学生ID</th><th>学生姓名</th><th>图书</th><th>借出时间</th><th>到期时间</th>{% if all %}<th>归还时间</th>{% endif %}<th>操作</th></tr></thead>
+  <tbody>
+  {% for b in borrows %}
+    <tr>
+      <td>{{ b['student_id'] }}</td>
+      <td>{{ b['student'] }}</td>
+      <td>{{ b['book'] }}</td>
+      <td>{{ b['borrow_date'] }}</td>
+      <td>{{ b['due_date'] }}</td>
+      {% if all %}
+        <td>{{ b['return_date'] if b['return_date'] else '<span class="text-warning">未归还</span>'|safe }}</td>
+      {% endif %}
+      <td>
+        {% if user and user.role == 'student' and not b['return_date'] and current_student_id == b['student_id'] %}
+          <form method="post" action="{{ url_for('return_book', book_id=b['book_id']) }}" class="d-inline">
+            <button class="btn btn-sm btn-warning"><i class="fa-solid fa-rotate-left"></i> 还书</button>
+          </form>
+        {% endif %}
+        {% if user and user.role == 'admin' and all and not b['return_date'] %}
+          <form method="post" action="{{ url_for('admin_force_return', borrow_id=b['id']) }}" class="d-inline" onsubmit="return confirm('确认强制归还该借阅？');">
+            <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-hand"></i> 强制归还</button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

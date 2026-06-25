@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">管理图书</h3>
+  <div>
+    <a href="{{ url_for('books') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回图书浏览</a>
+    <a class="btn btn-success" href="{{ url_for('admin_books_create') }}"><i class="fa-solid fa-plus"></i> 新增图书</a>
+  </div>
+</div>
+
+<table class="table table-hover align-middle">
+  <thead><tr><th>封面</th><th>标题</th><th>作者</th><th>分类</th><th>总数</th><th>可借</th><th>操作</th></tr></thead>
+  <tbody>
+    {% for b in books %}
+    <tr>
+      <td style="width:90px">
+        {% if b['cover_image'] %}
+          <img src="{{ url_for('static', filename='uploads/' ~ b['cover_image']) }}" style="height:60px; object-fit:cover;">
+        {% else %}
+          <div class="placeholder d-flex align-items-center justify-content-center" style="height:60px;width:60px;background:#f1f3f5;color:#6c757d;border-radius:4px">
+            <i class="fa-solid fa-book"></i>
+          </div>
+        {% endif %}
+      </td>
+      <td>{{ b['title'] }}</td>
+      <td>{{ b['author'] }}</td>
+      <td>{{ b['category'] or '未分类' }}</td>
+      <td>{{ b['total'] }}</td>
+      <td>{{ b['available'] }}</td>
+      <td>
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('admin_books_edit', book_id=b['id']) }}">编辑</a>
+        <form method="post" action="{{ url_for('admin_books_delete', book_id=b['id']) }}" class="d-inline" onsubmit="return confirm('确认删除该图书？');">
+          <button class="btn btn-sm btn-danger">删除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

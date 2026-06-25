@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>个人中心</h3>
+  <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回首页</a>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>帐户信息</h5>
+      <p>用户名： <strong>{{ user.username }}</strong></p>
+      <p>角色： <strong>{{ user.role }}</strong></p>
+      {% if user.student_id %}
+        <p>学生ID： <strong>S{{ user.student_id }}</strong></p>
+      {% endif %}
+      <form method="post">
+        <div class="mb-2">
+          <label class="form-label">原密码</label>
+          <input class="form-control" type="password" name="old_password">
+        </div>
+        <div class="mb-2">
+          <label class="form-label">新密码</label>
+          <input class="form-control" type="password" name="new_password">
+        </div>
+        <button class="btn btn-primary">修改密码</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-3">
+      <h5>我的借阅</h5>
+      <div class="table-responsive">
+        <table class="table table-sm">
+          <thead><tr><th>书</th><th>借出</th><th>到期</th><th>归还</th></tr></thead>
+          <tbody>
+          {% for b in borrows %}
+            <tr>
+              <td>{{ b['book'] }}</td>
+              <td>{{ b['borrow_date'] }}</td>
+              <td>{{ b['due_date'] }}</td>
+              <td>{{ b.get('return_date','') }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

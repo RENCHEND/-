@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">学生</h2>
+  <div>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回上一级</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-home"></i> 返回首页</a>
+    <form method="get" action="{{ url_for('students') }}" class="d-inline-flex">
+      <input name="q" class="form-control form-control-sm me-2" placeholder="用户名或ID" value="{{ q or '' }}">
+      <button class="btn btn-outline-primary btn-sm">搜索</button>
+    </form>
+  </div>
+</div>
+
+<div class="card p-3">
+  <div class="table-responsive">
+    <table class="table table-striped align-middle mb-0">
+      <thead>
+        <tr><th>ID</th><th>用户名</th>{% if user and user.role == 'admin' %}<th>操作</th>{% endif %}</tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td>{{ s.id }}</td>
+          <td>
+            {% if s.username %}
+              {{ s.username }}
+            {% else %}
+              <span class="text-muted">未关联账号</span>
+            {% endif %}
+          </td>
+          {% if user and user.role == 'admin' %}
+          <td>
+            <a href="{{ url_for('admin_student_borrows', student_id=s.id) }}" class="btn btn-sm btn-outline-info"><i class="fa-solid fa-book"></i> 借阅记录</a>
+            <form method="post" action="{{ url_for('students_delete', student_id=s.id) }}" class="d-inline"
+                  onsubmit="return confirm('确认删除该学生？ ID: {{ s.id }}, 姓名: {{ s.name }}。注意：若有未还书籍将无法删除，且关联用户将被同时删除。');">
+              <button class="btn btn-sm btn-outline-danger">删除</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr><td colspan="3" class="text-muted">暂无学生记录</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .table-striped tbody tr { transition: background .18s ease, transform .18s; }
+  .table-striped tbody tr:hover { transform: translateY(-4px); background: rgba(11,116,255,0.03); }
+</style>
+{% endblock %}

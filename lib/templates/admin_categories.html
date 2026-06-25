@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>分类管理</h3>
+  <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回首页</a>
+</div>
+
+<div class="card mb-3 p-3">
+  <form method="post" action="{{ url_for('admin_categories_create') }}" class="d-flex gap-2">
+    <input name="name" class="form-control" placeholder="新分类名称">
+    <button class="btn btn-success">添加分类</button>
+  </form>
+</div>
+
+<table class="table table-sm">
+  <thead><tr><th>ID</th><th>名称</th><th>操作</th></tr></thead>
+  <tbody>
+    {% for c in categories %}
+    <tr>
+      <td>{{ c['id'] }}</td>
+      <td>{{ c['name'] }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_categories_delete', cat_id=c['id']) }}" onsubmit="return confirm('确认删除分类？');" class="d-inline">
+          <button class="btn btn-sm btn-danger">删除</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

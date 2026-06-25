@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="row">
+  <div class="col-12">
+    <div class="header-card d-flex justify-content-between align-items-center">
+      <div>
+        <h3>学生图书管理系统</h3>
+        <div class="text-muted">轻量、演示版系统 — 管理图书与借阅</div>
+      </div>
+      <div class="d-none d-md-block text-end">
+        {% if user %}
+          <div>欢迎 <strong>{{ user.username }}</strong> （{{ user.role }}）</div>
+        {% else %}
+          <a class="btn btn-primary" href="{{ url_for('login') }}">登录 / 管理</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="text-muted">学生</div>
+      <div class="stat">{{ total_students }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="text-muted">图书种类</div>
+      <div class="stat">{{ total_books }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="text-muted">未还借阅</div>
+      <div class="stat">{{ active_borrows }}</div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card p-3 text-center">
+      <div class="text-muted">逾期</div>
+      <div class="stat text-danger">{{ overdue }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-12">
+    <h4>快速操作</h4>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-outline-primary" href="{{ url_for('books') }}"><i class="fa-solid fa-book"></i> 浏览图书</a>
+      <a class="btn btn-outline-secondary" href="{{ url_for('borrows') }}"><i class="fa-solid fa-list"></i> 借阅</a>
+      <a class="btn btn-outline-warning" href="{{ url_for('overdue') }}"><i class="fa-solid fa-clock"></i> 逾期</a>
+      {% if user and user.role == 'admin' %}
+        <a class="btn btn-outline-info" href="{{ url_for('admin_users') }}"><i class="fa-solid fa-users-gear"></i> 用户管理</a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

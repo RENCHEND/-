@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0"><i class="fa-solid fa-users-gear me-2"></i>用户管理</h3>
+  <div>
+    <a href="javascript:history.back()" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-arrow-left"></i> 返回上一级</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-sm"><i class="fa-solid fa-home"></i> 返回首页</a>
+  </div>
+</div>
+
+<div class="row g-4">
+  <!-- 左侧：创建用户 -->
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header bg-transparent fw-semibold">
+        <i class="fa-solid fa-user-plus me-2"></i>创建新用户
+      </div>
+      <div class="card-body">
+        <form method="post" action="{{ url_for('admin_users_create') }}" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label">用户名</label>
+            <input name="username" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">密码</label>
+            <input name="password" type="password" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">角色</label>
+            <select name="role" class="form-select" id="roleSelect">
+              <option value="student">学生</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <div class="mb-3" id="studentNameField">
+            <label class="form-label">学生姓名 <span class="text-danger">*</span></label>
+            <input name="student_name" class="form-control" placeholder="请输入姓名" required>
+          </div>
+          <button class="btn btn-primary w-100"><i class="fa-solid fa-check me-1"></i>创建用户</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 右侧：现有用户列表 -->
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header bg-transparent fw-semibold d-flex justify-content-between align-items-center">
+        <span><i class="fa-solid fa-users me-2"></i>现有用户</span>
+        <form method="get" action="{{ url_for('admin_users') }}" class="d-flex">
+          <input name="q" class="form-control form-control-sm me-1" placeholder="搜索学生姓名或ID" value="{{ q or '' }}" style="width:180px;">
+          <button class="btn btn-sm btn-outline-primary">搜索</button>
+          {% if q %}
+            <a href="{{ url_for('admin_users') }}" class="btn btn-sm btn-outline-secondary ms-1">清除</a>
+          {% endif %}
+        </form>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table align-middle table-hover">
+            <thead>
+              <tr>
+                <th>身份ID</th>
+                <th>姓名</th>
+                <th>角色</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for u in users %}
+              <tr>
+                <td>
+                  {% if u.display_id %}
+                    <span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-info{% endif %}">{{ u.display_id }}</span>
+                  {% else %}
+                    <span class="badge bg-secondary">未关联</span>
+                  {% endif %}
+                </td>
+                <td>
+                  {% if u.role == 'admin' %}
+                    {{ u.username }}
+                  {% else %}
+                    {{ u.student_name if u.student_name else '未关联学生' }}
+                  {% endif %}
+                </td>
+                <td>
+                  <span class="badge {% if u.role == 'admin' %}bg-danger{% else %}bg-info{% endif %}">
+                    {{ u.role }}
+                  </span>
+                  <form method="post" action="{{ url_for('admin_update_role', user_id=u.id) }}" class="d-inline ms-1">
+                    <select name="role" class="form-select form-select-sm d-inline" style="width:auto;display:inline-block;">
+                      <option value="student" {% if u.role == 'student' %}selected{% endif %}>学生</option>
+                      <option value="admin" {% if u.role == 'admin' %}selected{% endif %}>管理员</option>
+                    </select>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit">更新</button>
+                  </form>
+                </td>
+                <td>
+                  <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#resetPwdModal{{ u.id }}">
+                    <i class="fa-solid fa-key"></i> 重置密码
+                  </button>
+                  <form method="post" action="{{ url_for('admin_users_delete', user_id=u.id) }}" class="d-inline" onsubmit="return confirm('确认删除该用户？');">
+                    <button class="btn btn-sm btn-outline-danger"><i class="fa-solid fa-trash-can"></i> 删除</button>
+                  </form>
+                </td>
+              </tr>
+              <div class="modal fade" id="resetPwdModal{{ u.id }}" tabindex="-1">
+                <div class="modal-dialog modal-sm">
+                  <div class="modal-content">
+                    <form method="post" action="{{ url_for('admin_reset_password', user_id=u.id) }}">
+                      <div class="modal-header">
+                        <h5 class="modal-title">重置密码 - {{ u.username }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                      </div>
+                      <div class="modal-body">
+                        <input name="new_password" class="form-control" placeholder="新密码" required>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                        <button type="submit" class="btn btn-primary">重置</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+              {% else %}
+              <tr><td colspan="4" class="text-muted">暂无用户</td></tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    var roleSelect = document.getElementById('roleSelect');
+    var studentNameField = document.getElementById('studentNameField');
+    if(roleSelect){
+      roleSelect.addEventListener('change', function(){
+        if(this.value === 'admin'){
+          studentNameField.style.display = 'none';
+        } else {
+          studentNameField.style.display = 'block';
+        }
+      });
+      if(roleSelect.value === 'admin'){
+        studentNameField.style.display = 'none';
+      }
+    }
+  })();
+</script>
+{% endblock %}
